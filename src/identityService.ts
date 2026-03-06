@@ -1,13 +1,6 @@
-// src/identityService.ts
-// This is the BRAIN of the application.
-// All the logic for linking/merging contacts lives here.
-
 import prisma from "./prismaClient";
 import { Contact, ContactResponse } from "./types";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// MAIN FUNCTION - called by the controller
-// ─────────────────────────────────────────────────────────────────────────────
 
 export async function identifyContact(
   email: string | null | undefined,
@@ -70,13 +63,7 @@ export async function identifyContact(
 }
 
 
-// ─────────────────────────────────────────────────────────────────────────────
-// HELPER FUNCTIONS (each does one small job)
-// ─────────────────────────────────────────────────────────────────────────────
 
-/**
- * Find contacts that directly match the email OR phone from the request
- */
 async function findMatchingContacts(
   email: string | null,
   phone: string | null
